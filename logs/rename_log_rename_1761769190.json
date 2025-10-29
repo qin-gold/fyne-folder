@@ -1,0 +1,99 @@
+{
+  "session_id": "rename_1761769190",
+  "start_time": "2025-10-30T04:19:50.5436357+08:00",
+  "end_time": "2025-10-30T04:19:50.7029011+08:00",
+  "total_files": 11,
+  "success_count": 11,
+  "error_count": 0,
+  "backup_dir": "",
+  "results": [
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_001.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_001_1.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_001.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.5436357+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_004.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_002_1.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_004.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.5474403+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_005.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_003.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_005.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6091068+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_006.jpg",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_004.jpg",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_006.jpg",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6271347+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_007.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_005.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_007.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6305852+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_008.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_006.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_008.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6339342+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_010.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_007.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_010.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.636054+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_011.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_008.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_2_011.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6517275+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_002.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_009.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_李四_2_002.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6547864+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_003.jpg",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_010.jpg",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_李四_2_003.jpg",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.656386+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_009.png",
+      "new_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_011.png",
+      "backup_path": "F:\\test\\backup_20251030\\backup_20251030\\2025-10-30_1_照片_2_李四_2_009.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:19:50.6579485+08:00"
+    }
+  ]
+}

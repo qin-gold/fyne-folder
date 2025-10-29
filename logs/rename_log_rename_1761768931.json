@@ -1,0 +1,99 @@
+{
+  "session_id": "rename_1761768931",
+  "start_time": "2025-10-30T04:15:31.6358071+08:00",
+  "end_time": "2025-10-30T04:15:31.7964014+08:00",
+  "total_files": 11,
+  "success_count": 11,
+  "error_count": 0,
+  "backup_dir": "",
+  "results": [
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_001.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_001.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_001.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.6358071+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_004.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_1_002.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_004.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.6395704+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_005.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_003.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_005.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7017364+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_006.jpg",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_004.jpg",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_006.jpg",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7189948+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_007.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_005.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_007.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7223403+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_008.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_006.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_008.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7240373+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_010.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_007.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_010.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7255639+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_2_011.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_008.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_2_011.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7414837+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_李四_2_002.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_009.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_002.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7445942+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_李四_2_003.jpg",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_010.jpg",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_003.jpg",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7466427+08:00"
+    },
+    {
+      "success": true,
+      "original_path": "F:\\test\\2025-10-30_1_照片_2_李四_2_009.png",
+      "new_path": "F:\\test\\2025-10-30_1_照片_1_李四_1_011.png",
+      "backup_path": "F:\\test\\backup_20251030\\2025-10-30_1_照片_2_李四_2_009.png",
+      "error": "",
+      "timestamp": "2025-10-30T04:15:31.7476698+08:00"
+    }
+  ]
+}

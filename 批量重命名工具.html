@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批量重命名工具 - Windows风格</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .window {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .title-bar {
+            background: linear-gradient(to right, #0078d7, #0066b4);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .title-bar h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .window-controls {
+            display: flex;
+        }
+        
+        .control-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+        
+        .close {
+            background: #ff5f57;
+        }
+        
+        .minimize {
+            background: #ffbd2e;
+        }
+        
+        .maximize {
+            background: #28ca42;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-circle {
+            background: #0078d7;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .step.active .step-label {
+            color: #0078d7;
+            font-weight: 500;
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .folder-selector {
+            text-align: center;
+            padding: 40px 20px;
+            border: 2px dashed #c0c0c0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .folder-selector:hover {
+            border-color: #0078d7;
+            background: #f8fbff;
+        }
+        
+        .folder-icon {
+            font-size: 48px;
+            color: #0078d7;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #0078d7;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group input {
+            margin-right: 8px;
+        }
+        
+        .file-preview {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-icon {
+            margin-right: 10px;
+            color: #0078d7;
+        }
+        
+        .file-name {
+            flex: 1;
+            font-size: 14px;
+        }
+        
+        .file-new-name {
+            color: #28a745;
+            font-weight: 500;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #0078d7;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0066b4;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .leader-selector {
+            margin-top: 20px;
+        }
+        
+        .leader-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .leader-item {
+            display: flex;
+            align-items: center;
+            background: #f0f7ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .leader-item.selected {
+            background: #0078d7;
+            color: white;
+        }
+        
+        .leader-item input {
+            margin-right: 8px;
+        }
+        
+        .status-bar {
+            background: #f0f0f0;
+            padding: 8px 20px;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        .file-count {
+            font-weight: 500;
+            color: #0078d7;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .step-label {
+                font-size: 12px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="title-bar">
+            <h1>批量重命名工具</h1>
+            <div class="window-controls">
+                <div class="control-btn minimize"></div>
+                <div class="control-btn maximize"></div>
+                <div class="control-btn close"></div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="step-indicator">
+                <div class="step active">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">选择文件夹</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">填写信息</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">选择主要领导</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">预览与重命名</div>
+                </div>
+            </div>
+            
+            <!-- 步骤1：选择文件夹 -->
+            <div class="step-content active" id="step1">
+                <div class="folder-selector" id="folderSelector">
+                    <div class="folder-icon">📁</div>
+                    <h2>选择包含图片的文件夹</h2>
+                    <p>点击此处或拖放文件夹到此处</p>
+                </div>
+                <div class="btn-group">
+                    <div></div> <!-- 占位 -->
+                    <button class="btn btn-primary" id="nextToStep2">下一步</button>
+                </div>
+            </div>
+            
+            <!-- 步骤2：填写信息 -->
+            <div class="step-content" id="step2">
+                <h2>填写文件命名信息</h2>
+                <p style="margin-bottom: 20px; color: #666;">请填写以下信息，这些信息将用于生成新的文件名。</p>
+                
+                <div class="form-group">
+                    <label for="date">日期</label>
+                    <input type="date" id="date" class="form-control" value="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">主题</label>
+                    <input type="text" id="theme" class="form-control" placeholder="例如：防火演练">
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">类型</label>
+                    <select id="type" class="form-control">
+                        <option value="">请选择类型</option>
+                        <option value="照片">照片</option>
+                        <option value="截图">视频</option>
+                        <option value="设计稿">音频</option>
+                        <option value="文档">文档</option>
+                        <option value="文档">其它</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">地点</label>
+                    <input type="text" id="location" class="form-control" placeholder="例如：岳阳市">
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">作者</label>
+                    <input type="text" id="author" class="form-control" placeholder="例如：张三">
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="includeLeader">
+                    <label for="includeLeader">包含主要领导信息</label>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="backToStep1">上一步</button>
+                    <button class="btn btn-primary" id="nextToStep3">下一步</button>
+                </div>
+            </div>
+            
+            <!-- 步骤3：选择主要领导 -->
+            <div class="step-content" id="step3">
+                <h2>选择主要领导</h2>
+                <p style="margin-bottom: 20px; color: #666;">请选择包含主要领导的照片，这些照片将在文件名中包含领导姓名。</p>
+                
+                <div class="form-group">
+                    <label for="leaderName">主要领导姓名</label>
+                    <input type="text" id="leaderName" class="form-control" placeholder="例如：李四">
+                </div>
+                
+                <div class="leader-selector">
+                    <label>选择包含该领导的照片：</label>
+                    <div class="leader-list" id="leaderList">
+                        <!-- 文件列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="backToStep2">上一步</button>
+                    <button class="btn btn-primary" id="nextToStep4">下一步</button>
+                </div>
+            </div>
+            
+            <!-- 步骤4：预览与重命名 -->
+            <div class="step-content" id="step4">
+                <h2>预览与重命名</h2>
+                <p style="margin-bottom: 20px; color: #666;">预览新文件名，确认无误后执行重命名操作。</p>
+                
+                <div class="file-preview" id="filePreview">
+                    <!-- 文件预览将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="backToStep3">上一步</button>
+                    <button class="btn btn-primary" id="renameFiles">执行重命名</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>状态: <span id="statusText">就绪</span></span>
+            <span style="float: right;">文件数量: <span class="file-count" id="fileCount">0</span></span>
+        </div>
+    </div>
+
+    <script>
+        // 模拟数据
+        const mockFiles = [
+            { name: "IMG_001.jpg", isLeader: false },
+            { name: "IMG_002.jpg", isLeader: true },
+            { name: "IMG_003.png", isLeader: false },
+            { name: "IMG_004.jpg", isLeader: true },
+            { name: "IMG_005.jpg", isLeader: false },
+            { name: "photo_001.png", isLeader: false },
+            { name: "photo_002.jpg", isLeader: false }
+        ];
+        
+        // DOM元素
+        const stepContents = document.querySelectorAll('.step-content');
+        const steps = document.querySelectorAll('.step');
+        const folderSelector = document.getElementById('folderSelector');
+        const filePreview = document.getElementById('filePreview');
+        const leaderList = document.getElementById('leaderList');
+        const fileCount = document.getElementById('fileCount');
+        const statusText = document.getElementById('statusText');
+        
+        // 当前步骤
+        let currentStep = 1;
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认日期为今天
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('date').value = formattedDate;
+            
+            // 更新文件计数
+            fileCount.textContent = mockFiles.length;
+            
+            // 文件夹选择事件
+            folderSelector.addEventListener('click', function() {
+                statusText.textContent = "已选择文件夹";
+                // 在实际应用中，这里会打开文件夹选择对话框
+            });
+            
+            // 步骤导航
+            document.getElementById('nextToStep2').addEventListener('click', function() {
+                navigateToStep(2);
+            });
+            
+            document.getElementById('backToStep1').addEventListener('click', function() {
+                navigateToStep(1);
+            });
+            
+            document.getElementById('nextToStep3').addEventListener('click', function() {
+                navigateToStep(3);
+                generateLeaderList();
+            });
+            
+            document.getElementById('backToStep2').addEventListener('click', function() {
+                navigateToStep(2);
+            });
+            
+            document.getElementById('nextToStep4').addEventListener('click', function() {
+                navigateToStep(4);
+                generateFilePreview();
+            });
+            
+            document.getElementById('backToStep3').addEventListener('click', function() {
+                navigateToStep(3);
+            });
+            
+            document.getElementById('renameFiles').addEventListener('click', function() {
+                statusText.textContent = "文件重命名完成";
+                alert("文件重命名操作已完成！");
+            });
+        });
+        
+        // 导航到指定步骤
+        function navigateToStep(step) {
+            // 隐藏所有步骤内容
+            stepContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有步骤的活动状态
+            steps.forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+            
+            // 显示目标步骤内容
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // 设置目标步骤为活动状态
+            steps[step-1].classList.add('active');
+            
+            currentStep = step;
+        }
+        
+        // 生成主要领导选择列表
+        function generateLeaderList() {
+            leaderList.innerHTML = '';
+            
+            mockFiles.forEach((file, index) => {
+                const leaderItem = document.createElement('div');
+                leaderItem.className = 'leader-item';
+                
+                leaderItem.innerHTML = `
+                    <input type="checkbox" id="leader${index}" ${file.isLeader ? 'checked' : ''}>
+                    <label for="leader${index}">${file.name}</label>
+                `;
+                
+                leaderList.appendChild(leaderItem);
+            });
+        }
+        
+        // 生成文件预览
+        function generateFilePreview() {
+            filePreview.innerHTML = '';
+            
+            const date = document.getElementById('date').value;
+            const theme = document.getElementById('theme').value || '主题';
+            const type = document.getElementById('type').value || '类型';
+            const location = document.getElementById('location').value || '地点';
+            const author = document.getElementById('author').value || '作者';
+            const includeLeader = document.getElementById('includeLeader').checked;
+            const leaderName = document.getElementById('leaderName').value || '领导';
+            
+            mockFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                
+                // 提取文件扩展名
+                const extension = file.name.split('.').pop();
+                
+                // 生成新文件名
+                let newName = `${date}_${theme}_${type}_${location}_${author}_${index+1}.${extension}`;
+                
+                if (includeLeader && file.isLeader) {
+                    newName = `${date}_${theme}_${type}_${location}_${leaderName}_${author}_${index+1}.${extension}`;
+                }
+                
+                fileItem.innerHTML = `
+                    <div class="file-icon">📷</div>
+                    <div class="file-name">${file.name}</div>
+                    <div>→</div>
+                    <div class="file-name file-new-name">${newName}</div>
+                `;
+                
+                filePreview.appendChild(fileItem);
+            });
+        }
+    </script>
+</body>
+</html>
